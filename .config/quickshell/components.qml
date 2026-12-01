@@ -7,11 +7,12 @@ import QtQuick.Layouts
 ShellRoot {
 
     component NerdIcon: Text {
-        anchors.centerIn: parent
         font.family: "JetBrainsMono Nerd Font Propo"
         font.pixelSize: 22
     }
 
-    component Spacer: Item { Layout.fillWidth: true }
+    component CentralSpacer: Item { Layout.fillWidth: true }
+    component InterItemSpacer: Item { implicitWidth: 60; }
+    component EdgeSpacer: Item { implicitWidth: 90; }
 
 }

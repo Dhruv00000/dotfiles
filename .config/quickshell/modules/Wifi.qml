@@ -27,7 +27,7 @@ RowLayout {
     readonly property string connectionType: outputParts.length > 0 ? outputParts[0] : "none"
     readonly property int signalStrength: outputParts.length > 1 ? (parseInt(outputParts[1]) || 0) : 0
     Timer {
-        interval: 5000
+        interval: 4000
         running: true
         repeat: true
         onTriggered: wifiProcess.running = true

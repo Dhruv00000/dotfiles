@@ -8,73 +8,76 @@ ShellRoot {
         model: Quickshell.screens
         delegate: PanelWindow {
 
-            id: window
-
             anchors.top: true
             anchors.left: true
             anchors.right: true
             implicitHeight: 60
+
             Rectangle {
                 color: Colours.background
                 anchors.fill: parent
+
                 RowLayout {
 
                     anchors.fill: parent
 
-                    Item {
-                        implicitWidth: 16
-                    }
-                    // Logout {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
-                    // CustomComponents.Spacer {}
-                    // Notifications {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
-                    // CustomComponents.Spacer {}
-                    // Control {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
-                    // CustomComponents.Spacer {}
-                    // Files {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
-                    // CustomComponents.Spacer {}
-                    // Airplane {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
-                    // CustomComponents.Spacer {}
-                    // Vpn {
-                    //     Layout.alignment: Qt.AlignVCenter
-                    // }
 
-                    Item {
-                        implicitWidth: 30
-                    }
-                    Clock {
+                    // Left-side modules
+                    CustomComponents.EdgeSpacer {}
+                    CapsLock {
                         Layout.alignment: Qt.AlignVCenter
                     }
-                    CustomComponents.Spacer {}
-                    Battery {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
-                    Item { // separation between wifi and battery
-                        implicitWidth: 10
-                    }
-                    Wifi {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
-                    CustomComponents.Spacer {}
+
+                    CustomComponents.InterItemSpacer {}
+
                     Privacy {
                         Layout.alignment: Qt.AlignVCenter
                     }
-                    CustomComponents.Spacer {}
-                    Item {
-                        implicitWidth: 40
+
+                    CustomComponents.InterItemSpacer {}
+
+                    Brightness {
+                        Layout.alignment: Qt.AlignVCenter
                     }
-                    Item {
-                        implicitWidth: 30
+
+                    CustomComponents.InterItemSpacer {}
+
+                    Volume {
+                        Layout.alignment: Qt.AlignVCenter
                     }
+
+
+                    CustomComponents.CentralSpacer {}
+                    Item { // App list
+                        implicitWidth: 90
+                    }
+                    CustomComponents.CentralSpacer {}
+
+
+                    // Right-side modules
+                    Battery {
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    CustomComponents.InterItemSpacer {}
+
+                    Wifi {
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    CustomComponents.InterItemSpacer {}
+
+                    Clock {
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    CustomComponents.InterItemSpacer {}
+
+                    Item { // Empty space left for the bongocat
+                        implicitWidth: 50
+                    }
+                    CustomComponents.EdgeSpacer {}
+
                 }
             }
         }
