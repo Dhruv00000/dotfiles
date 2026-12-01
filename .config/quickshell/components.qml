@@ -6,15 +6,9 @@ import QtQuick.Layouts
 
 ShellRoot {
 
-    component PillRectangle: Rectangle {
-        radius: 10
-        Layout.fillHeight: true
-        color: Colours.background
-    }
-
     component NerdIcon: Text {
         anchors.centerIn: parent
-        font.family: "FiraCode Nerd Font"
+        font.family: "JetBrainsMono Nerd Font Propo"
         font.pixelSize: 22
     }
 

@@ -66,7 +66,7 @@ RowLayout {
             return Colours.text;
         }
 
-        font.family: "FiraCode Nerd Font"
+        font.family: "JetBrainsMono Nerd Font Propo"
         font.pixelSize: 20
 
         MouseArea {
@@ -93,7 +93,7 @@ RowLayout {
             return Colours.text;
         }
 
-        font.family: "FiraCode Nerd Font"
+        font.family: "JetBrainsMono Nerd Font Propo"
         font.pixelSize: 20
 
         MouseArea {

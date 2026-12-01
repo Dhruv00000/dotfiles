@@ -26,7 +26,7 @@
 
 * {
     border-radius: 0px !important;
-    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrains Mono", monospace;
 }
 
 
@@ -69,15 +69,28 @@ button:active {
 
 
 headerbar,
+headerbar:backdrop,
+.titlebar,
+.titlebar:not(headerbar),
 menubar,
+.menubar,
+menubar:backdrop,
 toolbar,
+.toolbar,
 .primary-toolbar,
-actionbar {
-    background-color: {{color0}};
-    background-image: none;
-    color: {{foreground}};
-    border-bottom: 1px solid {{color8}};
-    box-shadow: none;
+#location-toolbar,
+actionbar,
+statusbar {
+    background-color: {{background}} !important;
+    background-image: none !important;
+    color: {{foreground}} !important;
+    border-bottom: 1px solid {{color8}} !important;
+    box-shadow: none !important;
+}
+
+statusbar {
+    border-top: 1px solid {{color8}} !important;
+    border-bottom: none !important;
 }
 
 

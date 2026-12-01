@@ -4,6 +4,6 @@
 @define-color surface_hover {{color8}};
 @define-color foreground {{foreground}};
 @define-color border {{color8}};
-@define-color accent {{color4}};
+@define-color accent {{cursor}};
 @define-color accent_alt {{color6}};
 @define-color danger {{color1}};

@@ -51,7 +51,7 @@ output "eDP-1" {
 }
 
 
-spawn-sh-at-startup "~/scripts/startup_script.sh" // Autostart commands had to be put into another script in order to use a mix of sequential and parallel execution (to avoid a race condition with the logging system), which niri's config doesn't allow.
+spawn-at-startup "~/scripts/startup_script.sh" // Autostart commands had to be put into another script in order to use a mix of sequential and parallel execution (to avoid a race condition with the logging system), which niri's config doesn't allow.
 spawn-at-startup "~/scripts/wifi_autologin.sh"
 
 spawn-sh-at-startup "alsactl restore -f ~/.asound.state" // fixes mic issues, and disables the mic on startup.
@@ -64,7 +64,7 @@ hotkey-overlay {
 
 
 switch-events {
-    lid-close { spawn "bash" "-c" "~/scripts/screen_locker.sh & niri msg action focus-workspace 9"; }
+    lid-close { spawn "~/scripts/screen_locker.sh"; }
 }
 
 
@@ -104,6 +104,8 @@ binds {
 
     Mod+Shift+Right { move-column-right; }
     Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Up { move-column-to-workspace-up; }
+    Mod+Shift+Down { move-column-to-workspace-down; }
 
     Mod+K repeat=false { close-window; }
 
@@ -118,6 +120,8 @@ binds {
     Mod+Shift+F repeat=false { spawn "thunar"; }
     Mod+T repeat=false { spawn-sh "~/scripts/app_opener.sh kitty kitty"; }
     Mod+Shift+T repeat=false { spawn "kitty"; }
+
+    Mod+N { spawn-sh "swaync-client --toggle-panel --skip-wait"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
@@ -135,8 +139,8 @@ binds {
 
     Mod+Ctrl+Shift+Alt+Delete allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+Shift+E { spawn-sh "pgrep wlogout || wlogout --show-binds"; }
-    Mod+Escape repeat=false { spawn "bash" "-c" "~/scripts/screen_locker.sh & niri msg action focus-workspace 9"; }
+    Mod+Shift+E { spawn-sh "pkill --exact wlogout || wlogout --show-binds"; }
+    Mod+Escape repeat=false { spawn "~/scripts/screen_locker.sh"; }
     Mod+Backspace repeat=false { spawn-sh "swaync-client --close-latest"; }
 
 }

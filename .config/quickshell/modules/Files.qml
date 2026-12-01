@@ -101,7 +101,7 @@ Item {
                 text: parent.folderSymbol
                 anchors.centerIn: parent
                 color: Colours.text
-                font.family: "FiraCode Nerd Font"
+                font.family: "JetBrainsMono Nerd Font Propo"
                 font.pixelSize: 40
             }
 

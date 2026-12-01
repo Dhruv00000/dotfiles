@@ -1,6 +1,6 @@
 {
     "label" : "lock",
-    "action" : "swaylock --color 000000 --show-failed-attempts --clock --indicator",
+    "action" : "~/scripts/screen_locker.sh",
     "text" : "Lock",
     "keybind" : "l"
 }

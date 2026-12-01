@@ -79,7 +79,7 @@ RowLayout {
         text: batteryIcon.percentage + "%"
         horizontalAlignment: Text.AlignHCenter
         color: Colours.text
-        font.family: "JetBrainsMono Propo"
+        font.family: "JetBrainsMono Nerd Font Propo"
         font.weight: 500
         font.pixelSize: 15
     }

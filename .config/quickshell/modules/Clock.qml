@@ -11,7 +11,7 @@ Text {
     text: Qt.formatDateTime(clock.date, "ddd, dd MMM\nhh:mm")
     horizontalAlignment: Text.AlignHCenter
     color: Colours.text
-    font.family: "JetBrainsMono Propo"
+    font.family: "JetBrainsMono Nerd Font Propo"
     font.weight: 500
     font.pixelSize: 15
 }

@@ -30,7 +30,7 @@
 
 .control-center {
     background: @background;
-    border: 1px solid @color8;
+    border: 2px solid @cursor;
     border-radius: 0px;
 }
 
@@ -47,34 +47,43 @@
 .widget-title > button {
     background: @color0;
     color: @foreground;
-    border: 1px solid @color8;
+    border: 2px solid @color8;
     border-radius: 0px;
 }
 
 .widget-title > button:hover {
     background: @color8;
     color: @background;
-    border: 1px solid @color4;
+    border: 2px solid @cursor;
 }
 
 .widget-dnd > switch {
     background: @color0;
-    border: 1px solid @color8;
+    border: 2px solid @color8;
     border-radius: 0px;
 }
 
 .widget-dnd > switch:hover {
-    border: 1px solid @color4;
+    border: 2px solid @cursor;
 }
 
 .widget-dnd > switch:checked {
-    background: @color4;
-    border: 1px solid @color4;
+    background: @cursor;
+    border: 2px solid @cursor;
 }
 
 .widget-dnd > switch slider {
     background: @foreground;
     border-radius: 0px;
+}
+
+
+.floating-notifications .notification-row .notification-background .notification {
+    border: 2px solid @cursor;
+}
+
+.floating-notifications .notification-row .notification-background .notification .notification-default-action {
+    border: none;
 }
 
 

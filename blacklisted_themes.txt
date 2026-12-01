@@ -20,3 +20,5 @@ Tempus_Rift
 Shel
 Retrowave_Dark
 Gleam
+Grass
+Synthwave_Alpha

@@ -1,7 +1,9 @@
 layout {
     border {
-        active-color "{{color4}}"
+        active-color "{{cursor}}"
         inactive-color "{{color8}}"
         urgent-color "{{color1}}"
     }
+
+    background-color "{{background}}"
 }

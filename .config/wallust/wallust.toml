@@ -20,7 +20,6 @@ swaylock_script = { template = 'swaylock/screen-locker_template.sh', target = '~
 
 zen_content = { template = "zen/usercontent_template.css", target = "~/.config/zen/zazj0q2n.test/chrome/userContent.css" }
 zen_chrome = { template = "zen/userchrome_template.css", target = "~/.config/zen/zazj0q2n.test/chrome/userChrome.css" }
-zen_js = { template = "zen/user_template.js", target = "~/.config/zen/zazj0q2n.test/user.js" }
 zen_darkreader = { template = "zen/darkreader_template.json", target = "~/.cache/wallust/darkreader_colors.json" }
 
 gtk3 = { template = "gtk/gtk3_template.css", target = "~/.config/gtk-3.0/gtk.css" }

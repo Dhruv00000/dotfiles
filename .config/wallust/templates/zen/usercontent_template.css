@@ -69,6 +69,14 @@ zen-workspace {
     border-color: {{color8}} !important;
 }
 
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
+    html,
+    body {
+        background-color: {{background}} !important;
+    }
+}
+
+
 .tabbrowser-tab {
     color: {{foreground}} !important;
 }

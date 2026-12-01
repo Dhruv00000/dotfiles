@@ -3,7 +3,7 @@
 zen-workspace,
 #browser {
 
-    --zen-primary-color: {{color4}} !important;
+    --zen-primary-color: {{cursor}} !important;
     --zen-colors-primary: {{color4}} !important;
     --zen-colors-secondary: {{color6}} !important;
     --zen-colors-tertiary: {{color0}} !important;
@@ -18,7 +18,7 @@ zen-workspace,
     --zen-themed-toolbar-bg-transparent: {{background}} !important;
     --zen-toolbar-element-bg: {{color0}} !important;
     --zen-toolbar-element-bg-hover: {{color8}} !important;
-    --zen-urlbar-background: {{color0}} !important;
+    --zen-urlbar-background: {{background}} !important;
     --zen-sidebar-themed-icon-fill: {{foreground}} !important;
     --zen-dialog-background: {{color0}} !important;
 
@@ -70,6 +70,17 @@ zen-workspace,
     background-color: {{background}} !important;
     background-image: none !important;
     opacity: 1 !important;
+}
+
+root {
+    --tabpanel-background-color: {{background}} !important;
+}
+
+#tabbrowser-tabpanels,
+#tabbrowser-tabbox,
+browser[type="content-primary"],
+browser[type="content"] {
+    background-color: {{background}} !important;
 }
 
 
@@ -190,7 +201,7 @@ toolbarbutton:hover .toolbarbutton-text,
 .tabbrowser-tab[visuallyselected] .tab-background,
 .tabbrowser-tab[zen-glance-tab="true"] .tab-background {
     background-color: {{color0}} !important;
-    border: 2px solid {{color4}} !important;
+    border: 2px solid {{cursor}} !important;
 }
 
 .tabbrowser-tab[selected],
@@ -217,11 +228,11 @@ tab-group,
 #urlbar[zen-floating-urlbar="true"] {
     z-index: 1 !important;
     background-color: {{color0}} !important;
-    border: 1px solid {{color8}} !important;
+    border: 2px solid {{color8}} !important;
     border-radius: 0px !important;
     box-shadow: none !important;
     box-sizing: border-box !important;
-    --urlbar-box-bgcolor: {{color0}} !important;
+    --urlbar-box-bgcolor: {{background}} !important;
     --urlbar-box-hover-bgcolor: {{color8}} !important;
     --urlbar-box-active-bgcolor: {{color8}} !important;
     --urlbar-box-focus-bgcolor: {{color8}} !important;
@@ -238,7 +249,7 @@ tab-group,
 
 #urlbar[focused="true"],
 #urlbar[open] {
-    border: 1px solid {{color4}} !important;
+    border: 2px solid {{cursor}} !important;
 }
 
 .urlbar-background,
@@ -338,15 +349,29 @@ tab-group,
 
 
 menupopup,
-panel:not(.autoscroller),
-findbar,
-#statuspanel-label {
+panel:not(.autoscroller) {
     --panel-background: {{color0}} !important;
     --panel-color: {{foreground}} !important;
-    --panel-border-color: {{color8}} !important;
+    --panel-border-color: transparent !important;
+    --panel-border-radius: 0px !important;
+    --panel-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+menupopup::part(content),
+panel:not(.autoscroller)::part(content) {
     background-color: {{color0}} !important;
     color: {{foreground}} !important;
-    border: 1px solid {{color8}} !important;
+    border: 2px solid {{color8}} !important;
+    border-radius: 0px !important;
+}
+
+findbar,
+#statuspanel-label {
+    background-color: {{color0}} !important;
+    color: {{foreground}} !important;
+    border: 2px solid {{color8}} !important;
     border-radius: 0px !important;
 }
 
@@ -370,16 +395,97 @@ menu:hover {
 }
 
 
+:root:not([inDOMFullscreen="true"]) {
+    --custom-topbar-gap-top: 6px;
+    --custom-topbar-gap-sides: 8px;
+    --custom-webview-gap: 8px;
+}
+
+:root:not([inDOMFullscreen="true"]) #zen-appcontent-navbar-container {
+    height: auto !important;
+    padding: var(--custom-topbar-gap-top) var(--custom-topbar-gap-sides) 0 var(--custom-topbar-gap-sides) !important;
+}
+
 :root:not([inDOMFullscreen="true"]) #zen-appcontent-wrapper,
-:root:not([inDOMFullscreen="true"]) #zen-tabbox-wrapper,
 :root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels {
     --zen-element-separation: 0px !important;
     padding: 0px !important;
     margin: 0px !important;
 }
 
-:root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels .browserSidebarContainer {
-    border: 1px solid {{color8}} !important;
+:root:not([inDOMFullscreen="true"]) #zen-tabbox-wrapper {
+    padding: var(--custom-webview-gap) !important;
     margin: 0px !important;
     box-sizing: border-box !important;
+}
+
+:root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels .browserSidebarContainer {
+    border: 2px solid {{color8}} !important;
+    margin: 0px !important;
+    box-sizing: border-box !important;
+}
+
+
+/* Replacing zen's tab mute button with the one from firefox.  */
+:root {
+    --custom-audio-btn-size: 25px;
+    --custom-audio-icon-size: 18px;
+}
+
+#navigator-toolbox[zen-sidebar-expanded] .tabbrowser-tab:not([zen-essential]) .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+    display: none !important;
+}
+.tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--custom-audio-btn-size) !important;
+    height: var(--custom-audio-btn-size) !important;
+    min-width: var(--custom-audio-btn-size) !important;
+    min-height: var(--custom-audio-btn-size) !important;
+    padding: 0 !important;
+    border-radius: 0px !important;
+    --button-size-icon-small: var(--custom-audio-btn-size) !important;
+    --button-min-height-small: var(--custom-audio-btn-size) !important;
+    --button-border-radius: 0px !important;
+    --icon-size: var(--custom-audio-icon-size) !important;
+    color: {{foreground}} !important;
+    fill: {{foreground}} !important;
+}
+
+.tab-audio-button:is([soundplaying], [muted], [activemedia-blocked])::part(button) {
+    width: var(--custom-audio-btn-size) !important;
+    height: var(--custom-audio-btn-size) !important;
+    min-width: var(--custom-audio-btn-size) !important;
+    min-height: var(--custom-audio-btn-size) !important;
+    padding: 0 !important;
+    border-radius: 0px !important;
+    background-size: var(--custom-audio-icon-size) !important;
+    color: inherit !important;
+    fill: inherit !important;
+}
+
+.tabbrowser-tab:hover .tab-audio-button {
+    color: {{background}} !important;
+    fill: {{background}} !important;
+}
+
+.tabbrowser-tab[selected] .tab-audio-button,
+.tabbrowser-tab[visuallyselected] .tab-audio-button {
+    color: {{foreground}} !important;
+    fill: {{foreground}} !important;
+}
+
+.tab-audio-button:hover,
+.tab-audio-button:hover::part(button) {
+    background-color: {{color4}} !important;
+    color: {{background}} !important;
+    fill: {{background}} !important;
+}
+
+
+/* Makes inactive tabs visually distinct from active ones. */
+.tabbrowser-tab[pending="true"] {
+    filter: grayscale(1);
+    opacity: 0.4;
 }

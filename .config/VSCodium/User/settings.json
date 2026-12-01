@@ -1,7 +1,7 @@
 {
     "window.titleBarStyle": "native",
     "explorer.confirmDelete": false,
-    "editor.fontFamily": "JetBrains Mono",
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
     "editor.fontSize": 18,
     "workbench.sideBar.location": "right",
     "editor.mouseWheelZoom": true,
@@ -25,12 +25,12 @@
         "*.qrc": "qt-core.qrcEditor",
         "*.svg": "default"
     },
-    "editor.codeLensFontFamily": "FiraCode Nerd Font Mono",
-    "editor.inlayHints.fontFamily": "FiraCode Nerd Font Mono",
-    "terminal.integrated.fontFamily": "FiraCode Nerd Font",
-    "notebook.markup.fontFamily": "FiraCode Nerd Font Mono",
-    "notebook.output.fontFamily": "FiraCode Nerd Font Mono",
-    "errorLens.fontFamily": "FiraCode Nerd Font Mono",
+    "editor.codeLensFontFamily": "JetBrainsMono Nerd Font",
+    "editor.inlayHints.fontFamily": "JetBrainsMono Nerd Font",
+    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+    "notebook.markup.fontFamily": "JetBrainsMono Nerd Font",
+    "notebook.output.fontFamily": "JetBrainsMono Nerd Font",
+    "errorLens.fontFamily": "JetBrainsMono Nerd Font",
     "terminal.integrated.fontLigatures.enabled": true,
     "qt-core.additionalQtPaths": [
         {

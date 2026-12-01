@@ -1,10 +1,10 @@
 abbr --global "gr"="| grep"
 
 # Yay
-abbr "p inst"="yay --needed -S"
-abbr "p query"="yay -Q | grep"
-abbr "p search"="yay -s"
-abbr "p uninst"="yay -Rn"
+abbr "pack inst"="yay --needed -S"
+abbr "pack query"="yay -Q | grep"
+abbr "pack search"="yay -s"
+abbr "pack uninst"="yay -Rn"
 
 # Git
 abbr "g a"="git add"

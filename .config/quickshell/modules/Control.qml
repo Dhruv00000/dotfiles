@@ -85,7 +85,7 @@ Item {
                         Text {
                             text: ""
                             color: Colours.text
-                            font.family: "FiraCode Nerd Font"
+                            font.family: "JetBrainsMono Nerd Font Propo"
                             font.pixelSize: 50
                             anchors.centerIn: parent
                         }
@@ -116,7 +116,7 @@ Item {
                         Text {
                             text: "󰂯"
                             color: Colours.text
-                            font.family: "FiraCode Nerd Font"
+                            font.family: "JetBrainsMono Nerd Font Propo"
                             font.pixelSize: 50
                             anchors.centerIn: parent
                         }
@@ -197,7 +197,7 @@ Item {
                                 return "󰕾";
                             }
                             color: Colours.text
-                            font.family: "FiraCode Nerd Font"
+                            font.family: "JetBrainsMono Nerd Font Propo"
                             font.pixelSize: 26
                             anchors.centerIn: parent
                         }
@@ -271,7 +271,7 @@ Item {
                         Text {
                             text: ""
                             color: Colours.text
-                            font.family: "FiraCode Nerd Font"
+                            font.family: "JetBRainsMono Nerd Font Propo"
                             font.pixelSize: 22
                             anchors.centerIn: parent
                         }
@@ -322,7 +322,7 @@ Item {
                     Text {
                         text: "󰃞"
                         color: Colours.text
-                        font.family: "FiraCode Nerd Font"
+                        font.family: "JetBRainsMono Nerd Font Propo"
                         font.pixelSize: 22
                     }
 
