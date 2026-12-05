@@ -22,3 +22,6 @@ Retrowave_Dark
 Gleam
 Grass
 Synthwave_Alpha
+
+# White accent
+Havn_Skumring

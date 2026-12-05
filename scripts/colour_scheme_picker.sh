@@ -34,3 +34,5 @@ if [[ -f "$ZEN_SYNC_DATABASE" && -f "$COLOURS" ]] && ! pgrep --exact "zen-bin" >
         fi
     fi
 fi
+
+swaync-client --reload-css

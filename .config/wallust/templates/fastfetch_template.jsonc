@@ -4,8 +4,8 @@
         "type": "file",
         "source": "~/.config/fastfetch/art.txt",
         "color": {
-            "1": "{{ cursor | lighten(0.25) }}",
-            "2": "{{ cursor | lighten(0.12) }}",
+            "1": "{{ cursor | lighten(0.19) }}",
+            "2": "{{ cursor | lighten(0.10) }}",
             "3": "{{ cursor }}",
             "4": "{{ cursor | darken(0.12) }}",
             "5": "{{ cursor | darken(0.25) }}"

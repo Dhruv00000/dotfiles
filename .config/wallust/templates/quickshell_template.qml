@@ -12,7 +12,7 @@ QtObject {
     readonly property color border:        "{{color8}}"
     readonly property color borderActive:  "{{color4}}"
 
-    readonly property color accent:        "{{color4}}"
+    readonly property color accent:        "{{cursor}}"
     readonly property color accentAlt:     "{{color6}}"
     readonly property color handle:        "{{foreground}}"
     readonly property color handlePressed: "{{color12}}"

@@ -47,11 +47,7 @@ ShellRoot {
                     }
 
 
-                    CustomComponents.CentralSpacer {}
-                    Item { // App list
-                        implicitWidth: 90
-                    }
-                    CustomComponents.CentralSpacer {}
+                    Item { Layout.fillWidth: true }
 
 
                     // Right-side modules
@@ -61,7 +57,7 @@ ShellRoot {
 
                     CustomComponents.InterItemSpacer {}
 
-                    Wifi {
+                    Network {
                         Layout.alignment: Qt.AlignVCenter
                     }
 
@@ -78,6 +74,11 @@ ShellRoot {
                     }
                     CustomComponents.EdgeSpacer {}
 
+                }
+            
+                Applist {
+                    anchors.centerIn: parent
+                    screenName: screen ? screen.name : ""
                 }
             }
         }

@@ -1,37 +1,23 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import "../"
+import qs.services
 
-RowLayout {
-
+Item {
     id: capsLockModule
 
-    Process {
-        id: capsLockProcess
-        command: ["sh", "-c", "cat /sys/class/leds/input*::capslock/brightness | head --lines=1"]
-        running: true
-        stdout: StdioCollector { id: capsLockState }
-    }
-    Timer {
-        interval: 3000
-        running: true
-        repeat: true
-        onTriggered: capsLockProcess.running = true
-    }
-    readonly property var isCapslockOn: capsLockState.text.trim()
+    property bool isON: CapsLockService.isCapsLockON
+
+    implicitWidth: indicatorGlyph.implicitWidth
+    implicitHeight: indicatorGlyph.implicitHeight
 
     CustomComponents.NerdIcon {
-        Layout.alignment: Qt.AlignVCenter
-
+        id: indicatorGlyph
         text: "󰪛"
         color: {
-            if (capsLockModule.isCapslockOn === "1") {
-                return Colours.success;
-            }
+            if (isON) { return Colours.success; }
             return Colours.danger
         }
+        anchors.centerIn: parent
     }
-
 }

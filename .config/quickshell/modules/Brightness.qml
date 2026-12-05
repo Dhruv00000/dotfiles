@@ -7,24 +7,27 @@ import "../"
 RowLayout {
 
     id: brightnessModule
-    property var brightness: ""
     spacing: 8
 
+
+    readonly property string devicePath: "/sys/class/backlight/nvidia_wmi_ec_backlight"
+    FileView {
+        id: brightnessData
+        path: brightnessModule.devicePath + "/brightness"
+    }
+    FileView {
+        id: maximumBirghtnessData
+        path: brightnessModule.devicePath + "/max_brightness"
+    }
+
+    readonly property int brightnessPercentage: { return Math.round(((parseInt(brightnessData.text().trim()) || 0) / (parseInt(maximumBirghtnessData.text().trim()) || 100)) * 100); }
+
     Process {
-        id: brightnesProcess
-        command: ["brightnessctl", "--machine-readable"]
-        stdout: SplitParser {
-            onRead: data => {
-                brightnessModule.brightness = (data.split(","))[3];
-            }
-        }
-    }
-    Timer {
-        interval: 2500
+        command: ["udevadm", "monitor", "--udev", "--subsystem-match=backlight"]
         running: true
-        repeat: true
-        onTriggered: brightnesProcess.running = true
+        stdout: SplitParser { onRead: () => brightnessData.reload() }
     }
+
 
     CustomComponents.NerdIcon {
         text: "󰃞"
@@ -33,7 +36,7 @@ RowLayout {
     }
 
     Text {
-        text: brightnessModule.brightness
+        text: brightnessModule.brightnessPercentage + "%"
         color: Colours.text
         Layout.alignment: Qt.AlignVCenter
         font.family: "JetBrainsMono Nerd Font Propo"

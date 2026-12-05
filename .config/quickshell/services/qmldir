@@ -1,0 +1,4 @@
+singleton NiriService 1.0 NiriService.qml
+singleton CapsLockService 1.0 CapsLockService.qml
+singleton NetworkService 1.0 NetworkService.qml
+singleton PrivacyService 1.0 PrivacyService.qml
