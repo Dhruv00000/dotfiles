@@ -1,4 +1,5 @@
 abbr --global "gr"="| grep"
+abbr --global "lss"="| less"
 
 # Yay
 abbr "pack inst"="yay --needed -S"

@@ -13,7 +13,7 @@ RowLayout {
         id: wifiProcess
 
         command: ["sh", "-c",
-                    "if nmcli -t -f TYPE,STATE dev | grep --quiet '^ethernet:connected'; then " +
+                    "if nmcli --terse --fields TYPE,STATE dev | grep --quiet '^ethernet:connected'; then " +
                     "  echo 'ethernet:100'; " +
                     "else " +
                     "  res=$(nmcli -t -f active,signal dev wifi | grep '^yes' | cut -d: -f2); " +
@@ -27,7 +27,7 @@ RowLayout {
     readonly property string connectionType: outputParts.length > 0 ? outputParts[0] : "none"
     readonly property int signalStrength: outputParts.length > 1 ? (parseInt(outputParts[1]) || 0) : 0
     Timer {
-        interval: 4000
+        interval: 3000
         running: true
         repeat: true
         onTriggered: wifiProcess.running = true

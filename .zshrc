@@ -228,4 +228,4 @@ bindkey '^z' undo
 bindkey '^y' redo
 
 
-fastfetch --logo Crux
+fastfetch

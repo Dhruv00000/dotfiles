@@ -24,7 +24,7 @@ RowLayout {
         stdout: StdioCollector { id: cameraScriptOutput }
     }
     Timer {
-        interval: 4000
+        interval: 3000
         running: true
         repeat: true
         onTriggered: {

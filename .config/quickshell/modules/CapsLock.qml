@@ -15,7 +15,7 @@ RowLayout {
         stdout: StdioCollector { id: capsLockState }
     }
     Timer {
-        interval: 4000
+        interval: 3000
         running: true
         repeat: true
         onTriggered: capsLockProcess.running = true

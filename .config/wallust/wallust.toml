@@ -11,6 +11,7 @@ btop = { template = "btop_template.theme", target = "~/.config/btop/themes/wallu
 wlogout = { template = "wlogout_template.css", target = "~/.config/wlogout/colours.css" }
 swaync = { template = "swaync_template.css", target = "~/.config/swaync/colours.css" }
 niri = { template = "niri_template.kdl", target = "~/.config/niri/colours.kdl" }
+fastfetch = { template = "fastfetch_template.jsonc", target = "~/.config/fastfetch/config.jsonc" }
 
 vscodium = { template = 'vscodium/vscodium-2_template.json', target = '~/.cache/wallust/colors.json' }
 vscodium2 = { template = 'vscodium/vscodium-1_template', target = '~/.cache/wallust/colors' }
