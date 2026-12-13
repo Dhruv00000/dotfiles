@@ -18,9 +18,9 @@ RowLayout {
 
     CustomComponents.NerdIcon {
         text: {
+            if (isMuted) { return ""; }
             if (volumePercentage >= 50) { return "󰕾"; }
-            if (!isMuted) { return "󰖀"; }
-            return "";
+            return "󰖀";
         }
         color: {
             if (isMuted) { return Colours.danger; }

@@ -25,3 +25,19 @@ Synthwave_Alpha
 
 # White accent
 Havn_Skumring
+Kanagawa
+Iterm_Solardark
+Material_Theme_Mod
+Primer_Dark
+Medailion
+Purple_People_Eater
+Aquarium_Dark
+IRIX_Console
+Default_Dark
+Zenburn_Lost
+Gruvbox_Dark_Soft
+Humanoid_Dark
+
+# Low readibility
+Maia
+Lab_Fox

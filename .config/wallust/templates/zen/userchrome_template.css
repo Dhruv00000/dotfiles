@@ -29,10 +29,10 @@ zen-workspace,
     --toolbar-bgcolor: {{background}} !important;
     --toolbar-color: {{foreground}} !important;
     --toolbarbutton-icon-fill: {{foreground}} !important;
-    --toolbar-field-background-color: {{color0}} !important;
+    --toolbar-field-background-color: {{background}} !important;
     --toolbar-field-color: {{foreground}} !important;
     --toolbar-field-border-color: {{color8}} !important;
-    --toolbar-field-focus-background-color: {{color0}} !important;
+    --toolbar-field-focus-background-color: {{background}} !important;
     --toolbar-field-focus-color: {{foreground}} !important;
     --tab-selected-bgcolor: {{color0}} !important;
     --tab-selected-textcolor: {{foreground}} !important;
@@ -227,7 +227,7 @@ tab-group,
 #urlbar[breakout-extend="true"],
 #urlbar[zen-floating-urlbar="true"] {
     z-index: 1 !important;
-    background-color: {{color0}} !important;
+    background-color: {{background}} !important;
     border: 2px solid {{color8}} !important;
     border-radius: 0px !important;
     box-shadow: none !important;
@@ -243,13 +243,33 @@ tab-group,
     --urlbarView-highlight-background: {{color8}} !important;
     --urlbarView-highlight-color: {{background}} !important;
     --urlbarView-separator-color: {{color8}} !important;
-    --zen-urlbar-background: {{color0}} !important;
-    --zen-urlbar-background-floating: {{color0}} !important;
+    --zen-urlbar-background: {{background}} !important;
+    --zen-urlbar-background-floating: {{background}} !important;
 }
 
 #urlbar[focused="true"],
 #urlbar[open] {
     border: 2px solid {{cursor}} !important;
+}
+
+#urlbar:not([breakout-extend="true"]):not([open]) {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+}
+
+#urlbar:not([breakout-extend="true"]):not([open]) #urlbar-input-container {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding-block: 0 !important;
+    align-items: center !important;
+    background-color: transparent !important;
+}
+
+#urlbar:not([breakout-extend="true"]):not([open]) :is(#identity-box, .identity-box-button, #tracking-protection-icon-container, .urlbar-page-action) {
+    height: 100% !important;
+    max-height: 100% !important;
+    padding-block: 0 !important;
 }
 
 .urlbar-background,
@@ -262,7 +282,7 @@ tab-group,
 #urlbar[zen-floating-urlbar="true"] > #urlbar-background {
     opacity: 1 !important;
     visibility: visible !important;
-    background-color: {{color0}} !important;
+    background-color: {{background}} !important;
     background-image: none !important;
     backdrop-filter: none !important;
     border: none !important;
@@ -296,11 +316,16 @@ tab-group,
 #urlbar .search-one-offs,
 .search-one-offs,
 .search-panel-one-offs {
-    background-color: {{color0}} !important;
+    background-color: {{background}} !important;
     background-image: none !important;
     color: {{foreground}} !important;
     border-color: {{color8}} !important;
     border-radius: 0px !important;
+}
+
+.urlbarView-row:not(:hover):not([selected]),
+.urlbarView-row:not(:hover):not([selected]) > .urlbarView-row-inner {
+    background-color: transparent !important;
 }
 
 .urlbarView-row,

@@ -59,6 +59,6 @@ while IFS= read -r line || [[ -n "$line" ]]; do
         theme_name=$(basename "$line" .json)
         rm -f "$THEME_DIRECTORY/$theme_name.json"
     fi
-done < "$HOME/blacklisted_themes"
+done < "$HOME/blacklisted_themes.txt"
 
 rm -f "$TEMPORARY_JSON_FILE"
