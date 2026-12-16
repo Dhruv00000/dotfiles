@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 
-
-THEME=$(shuf --echo "$HOME/themes"/*.json --head-count=1)
-printf "\nApplied $THEME\n" >> "$HOME/system_log.txt"
-
-if [[ ! -f "$THEME" ]]; then
-    exit 1
-fi
-
-wallust cs "$THEME" --skip-sequences
-
-
-# Modifying dark reader's database to apply the same colour scheme to websites.
 ZEN_SYNC_DATABASE="$HOME/.config/zen/zazj0q2n.test/storage-sync-v2.sqlite"
-COLOURS="$HOME/.cache/wallust/darkreader_colors.json"
+COLOURS="$HOME/.cache/wallust/darkreader_colours.json"
 
-if [[ -f "$ZEN_SYNC_DATABASE" && -f "$COLOURS" ]] && ! pgrep --exact "zen-bin" >/dev/null 2>&1; then # Modifying zen's database while it is running can cause problems.
+if [[ -f "$ZEN_SYNC_DATABASE" ]] && ! pgrep --exact "zen-bin" >/dev/null 2>&1; then # Modifying zen's database while it is running can cause problems.
+
+    THEME=$(shuf --echo "$HOME/themes"/*.json --head-count=1)
+    printf "\nApplied %s\n" "$THEME" >> "$HOME/system_log.txt"
+
+    if [[ ! -f "$THEME" ]]; then
+        exit 1
+    fi
+
+    wallust cs "$THEME" --skip-sequences
+
+
+    # Modifying dark reader's database to apply the same colour scheme to websites.
     if [[ ! -f "$ZEN_SYNC_DATABASE.bak" ]]; then
         cp "$ZEN_SYNC_DATABASE" "$ZEN_SYNC_DATABASE.bak"
     fi
@@ -33,6 +33,9 @@ if [[ -f "$ZEN_SYNC_DATABASE" && -f "$COLOURS" ]] && ! pgrep --exact "zen-bin" >
             sqlite3 "$ZEN_SYNC_DATABASE" "UPDATE storage_sync_data SET data = '${UPDATED_DATA//\'/\'\'}', sync_change_counter = sync_change_counter + 1 WHERE ext_id='addon@darkreader.org';"
         fi
     fi
-fi
 
-swaync-client --reload-css
+    swaync-client --reload-css
+
+else
+    printf '\033[31m\nClose zen before changing the colour scheme.\033[0m\n'
+fi

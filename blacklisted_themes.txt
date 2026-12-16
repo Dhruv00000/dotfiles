@@ -23,7 +23,7 @@ Gleam
 Grass
 Synthwave_Alpha
 
-# White accent
+# Indistinguishable accent
 Havn_Skumring
 Kanagawa
 Iterm_Solardark
@@ -37,7 +37,31 @@ Default_Dark
 Zenburn_Lost
 Gruvbox_Dark_Soft
 Humanoid_Dark
+Windows_95
+Base4Tone_Classic_0
+Sonokai
+CRT_Amber
+Kimbie_Dark
+Ashes
+Cyberdyne
+Tomorrow_Night_Blue
+Galizur
+Alacritty_0_12
+Dracula
+Hybrid_Lost
+Smyck
+Omni
+iTerm2_Solarized_Dark
+Oslo
+Penumbra_Dark_Contrast_Plus_Plus
+Melange_Dark
+Praha
 
 # Low readibility
 Maia
 Lab_Fox
+Matrix
+
+# Ugly
+Noctis_Viola
+Seoul256
