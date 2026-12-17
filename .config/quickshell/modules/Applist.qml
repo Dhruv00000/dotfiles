@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
 
@@ -8,13 +7,12 @@ import qs.services
 
 Row {
     id: appList
-    property string screenName: ""
     spacing: 16
 
 
     readonly property var windows: {
         void NiriService.revision;
-        return NiriService.windowsForOutput(appList.screenName);
+        return NiriService.focusedWindows();
     }
 
 
@@ -36,11 +34,11 @@ Row {
         const desktopEntry = (typeof DesktopEntries.heuristicLookup === "function") ? DesktopEntries.heuristicLookup(appID) : DesktopEntries.byId(appID);
         if (desktopEntry && desktopEntry.icon) {
             const pathToIcon = Quickshell.iconPath(desktopEntry.icon, true);
-            if (pathToIcon) { return pathToIcon };
+            if (pathToIcon) { return pathToIcon; }
         }
 
         const directPath = Quickshell.iconPath(appID, true) || Quickshell.iconPath(appID.toLowerCase(), true);
-        if (directPath) { return directPath };
+        if (directPath) { return directPath; }
 
         // Handles reverse-DNS app IDs
         if (appID.includes(".")) {

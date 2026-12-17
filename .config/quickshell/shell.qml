@@ -24,62 +24,43 @@ ShellRoot {
 
                     // Left-side modules
                     CustomComponents.EdgeSpacer {}
-                    CapsLock {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    CapsLock { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Privacy {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Privacy { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Brightness {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Brightness { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Volume {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Volume { Layout.alignment: Qt.AlignVCenter }
 
 
                     Item { Layout.fillWidth: true }
 
 
                     // Right-side modules
-                    Battery {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Battery { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Network {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Network { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Clock {
-                        Layout.alignment: Qt.AlignVCenter
-                    }
+                    Clock { Layout.alignment: Qt.AlignVCenter }
 
                     CustomComponents.InterItemSpacer {}
 
-                    Item { // Empty space left for the bongocat
-                        implicitWidth: 50
-                    }
+                    Item { implicitWidth: 50 } // Empty space left for the bongocat
                     CustomComponents.EdgeSpacer {}
 
                 }
-            
-                Applist {
-                    anchors.centerIn: parent
-                    screenName: screen ? screen.name : ""
-                }
+
+                Applist { anchors.centerIn: parent }
             }
         }
     }
