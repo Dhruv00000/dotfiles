@@ -46,4 +46,32 @@ RowLayout {
             }
         }
     }
+
+    CustomComponents.NerdIcon {
+        text: PrivacyService.screenStatus === "in-use" ? "󰄙" : "󰞊"
+        color: PrivacyService.screenStatus === "in-use" ? Colours.success : Colours.danger
+
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            ToolTip {
+                visible: parent.containsMouse && PrivacyService.screenStatus === "in-use"
+                text: "in use by: " + (PrivacyService.screenApps || "Unknown App")
+            }
+        }
+    }
+
+    CustomComponents.NerdIcon {
+        text: PrivacyService.desktopAudioStatus === "in-use" ? "󰋋" : "󰟎"
+        color: PrivacyService.desktopAudioStatus === "in-use" ? Colours.success : Colours.danger
+
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            ToolTip {
+                visible: parent.containsMouse && PrivacyService.desktopAudioStatus === "in-use"
+                text: "in use by: " + (PrivacyService.desktopAudioApps || "Unknown App")
+            }
+        }
+    }
 }

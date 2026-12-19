@@ -55,6 +55,10 @@ ShellRoot {
 
                     CustomComponents.InterItemSpacer {}
 
+                    Notifications { Layout.alignment: Qt.AlignVCenter }
+
+                    CustomComponents.InterItemSpacer {}
+
                     Item { implicitWidth: 50 } // Empty space left for the bongocat
                     CustomComponents.EdgeSpacer {}
 

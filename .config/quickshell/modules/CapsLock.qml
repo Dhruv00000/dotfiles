@@ -4,8 +4,6 @@ import "../"
 import qs.services
 
 Item {
-    id: capsLockModule
-
     property bool isON: CapsLockService.isCapsLockON
 
     implicitWidth: indicatorGlyph.implicitWidth

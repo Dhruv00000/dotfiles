@@ -17,40 +17,147 @@ Singleton {
     property string cameraStatus: "disabled"
     property string cameraApps: ""
 
+    readonly property string screenStatus: (privacyServiceRoot._screenSourceNodes.length > 0 || privacyServiceRoot._activeScreenApps.length > 0)
+        ? "in-use"
+        : "idle"
+    readonly property string screenApps: privacyServiceRoot._activeScreenApps.join(", ")
 
-    readonly property var _micStreamNodes: {
-        const micUsers = [];
-        if (!Pipewire.ready || !Pipewire.nodes) return micUsers;
+    readonly property string desktopAudioStatus: privacyServiceRoot._activeDesktopAudioApps.length > 0 ? "in-use" : "idle"
+    readonly property string desktopAudioApps: privacyServiceRoot._activeDesktopAudioApps.join(", ")
+
+
+    readonly property var _audioCaptureNodes: {
+        const audioCapturers = [];
+        if (!Pipewire.ready || !Pipewire.nodes) { return audioCapturers };
         const pipewireNodes = Pipewire.nodes.values;
         for (let i = 0; i < pipewireNodes.length; i++) {
             const pipewireNode = pipewireNodes[i];
-            if (pipewireNode && pipewireNode.isStream && pipewireNode.audio && pipewireNode.isSink) { micUsers.push(n); }
+            if (pipewireNode && pipewireNode.isStream && pipewireNode.audio && pipewireNode.isSink) { audioCapturers.push(pipewireNode); }
         }
-        return micUsers;
+        return audioCapturers;
+    }
+
+    readonly property var _videoStreamNodes: {
+        const videoStreams = [];
+        if (!Pipewire.ready || !Pipewire.nodes) return videoStreams;
+        const pipewireNodes = Pipewire.nodes.values;
+        for (let i = 0; i < pipewireNodes.length; i++) {
+            const pipewireNode = pipewireNodes[i];
+            if (pipewireNode && pipewireNode.isStream && !pipewireNode.audio) {
+                videoStreams.push(pipewireNode);
+            }
+        }
+        return videoStreams;
     }
 
     PwObjectTracker {
         objects: {
-            const objs = privacyServiceRoot._micStreamNodes.slice();
+            const objs = privacyServiceRoot._audioCaptureNodes.concat(privacyServiceRoot._videoStreamNodes);
             if (Pipewire.defaultAudioSource) objs.push(Pipewire.defaultAudioSource);
             return objs;
         }
     }
 
-    readonly property var _activeMicApps: {
-        const apps = [];
-        const isAppAlreadyDetected = {};
-        const nodes = privacyServiceRoot._micStreamNodes;
+    readonly property var _desktopAudioNodeIDs: {
+        const ids = {};
+        const nodes = privacyServiceRoot._audioCaptureNodes;
 
         for (let i = 0; i < nodes.length; i++) {
             const node = nodes[i];
-            if (!node || !node.ready) continue;
+            if (!node || !node.ready) { continue; }
 
             const nodeProperties = node.properties || {};
+            if (nodeProperties["stream.capture.sink"] === "true" || ((nodeProperties["target.object"] || nodeProperties["node.target"] || "").toLowerCase()).endsWith(".monitor")) {
+                ids[node.id] = true;
+            }
+        }
 
-            if (nodeProperties["stream.capture.sink"] === "true") continue; // TODO: add another indicator for screen capture
+        if (Pipewire.linkGroups) {
+            const linkGroups = Pipewire.linkGroups.values;
+            for (let i = 0; i < linkGroups.length; i++) {
+                const linkGroup = linkGroups[i];
+                if (!linkGroup || !linkGroup.source || !linkGroup.target) { continue };
+                const sourceNode = linkGroup.source;
+                if (!sourceNode.isStream && sourceNode.audio && sourceNode.isSink) { ids[linkGroup.target.id] = true; }
+            }
+        }
 
-            const name = nodeProperties["application.name"] || node.nickname || node.description || node.name || "Unknown App";
+        return ids;
+    }
+
+    readonly property var _activeMicApps: {
+        const apps = [];
+        const isAppAlreadyDetected = {};
+        const nodes = privacyServiceRoot._audioCaptureNodes;
+        const desktopIDs = privacyServiceRoot._desktopAudioNodeIDs;
+
+        for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            if (!node || !node.ready || desktopIDs[node.id]) { continue };
+
+            const name = (node.properties || {})["application.name"] || node.nickname || node.description || node.name || "Unknown App";
+            if (!isAppAlreadyDetected[name]) {
+                isAppAlreadyDetected[name] = true;
+                apps.push(name);
+            }
+        }
+        return apps;
+    }
+
+    readonly property var _activeDesktopAudioApps: {
+        const apps = [];
+        const isAppAlreadyDetected = {};
+        const nodes = privacyServiceRoot._audioCaptureNodes;
+
+        for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            if (!node || !node.ready || !(privacyServiceRoot._desktopAudioNodeIDs)[node.id]) { continue; }
+
+            const name = (node.properties || {})["application.name"] || node.nickname || node.description || node.name || "Unknown App";
+            if (!isAppAlreadyDetected[name]) {
+                isAppAlreadyDetected[name] = true;
+                apps.push(name);
+            }
+        }
+        return apps;
+    }
+
+    readonly property var _screenSourceNodes: {
+        const sources = [];
+        const nodes = privacyServiceRoot._videoStreamNodes;
+
+        for (let i = 0; i < nodes.length; i++) {
+            const node = nodes[i];
+            if (!node || node.isSink) { continue; }
+
+            const nodeName = (node.name || "").toLowerCase();
+            const mediaClass = (node.ready && node.properties && node.properties["media.class"]) || "";
+
+            if ((!node.ready || mediaClass === "" || mediaClass === "Stream/Output/Video") && (nodeName === "niri" || nodeName.includes("xdg-desktop-portal") || nodeName.includes("screencast"))) {
+                sources.push(node);
+            }
+        }
+        return sources;
+    }
+
+    readonly property var _activeScreenApps: {
+        const apps = [];
+        const isAppAlreadyDetected = {};
+        const sources = privacyServiceRoot._screenSourceNodes;
+        const sourceCount = sources.length;
+        if (sourceCount === 0 || !Pipewire.linkGroups) { return apps; }
+
+        const sourceIDs = {};
+        for (let i = 0; i < sourceCount; i++) { sourceIDs[sources[i].id] = true; }
+
+        const linkGroups = Pipewire.linkGroups.values;
+        for (let i = 0; i < linkGroups.length; i++) {
+            const linkGroup = linkGroups[i];
+            if (!linkGroup || !linkGroup.source || !linkGroup.target) continue;
+            if (!sourceIDs[linkGroup.source.id]) continue;
+
+            const targetNode = linkGroup.target;
+            const name = ((targetNode.ready && targetNode.properties) ? targetNode.properties : {})["application.name"] || targetNode.nickname || targetNode.description || targetNode.name || "Unknown App";
             if (!isAppAlreadyDetected[name]) {
                 isAppAlreadyDetected[name] = true;
                 apps.push(name);
@@ -94,7 +201,7 @@ Singleton {
             "sh", "-c",
             "command -v inotifywait >/dev/null 2>&1 || exit 127; " +
             "set -- /dev/video*; [ -e \"$1\" ] || exit 0; " +
-            "exec inotifywait --monitor --quiet --exclude open --exclude close \"$@\""
+            "exec inotifywait --monitor --quiet --event open --event close \"$@\""
         ]
         running: true
 
