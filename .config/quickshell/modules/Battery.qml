@@ -62,7 +62,6 @@ RowLayout {
 
     Text {
         readonly property bool isSmartCharged: batteryIcon.percentage <= 80 && batteryIcon.percentage >= 75
-        readonly property bool isCharging: batteryIcon.battery.Charging //TODO: 'Charging' is not the correct name of the required property
         text: {
             if (isSmartCharged) { return "✓"; }
             if (!UPower.onBattery) { return "⚡︎"; }
