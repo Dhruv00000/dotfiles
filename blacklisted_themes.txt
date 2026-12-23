@@ -58,6 +58,7 @@ Melange_Dark
 Praha
 Yesterday_Night
 Brewer
+Dogxi_Misty
 
 # Low readibility
 Maia

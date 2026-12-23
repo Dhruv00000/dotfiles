@@ -93,7 +93,7 @@ QtObject {
                     for (const change of event.WindowLayoutsChanged.changes) {
                         const changed_window_ID = change[0];
                         const changed_layout = change[1];
-                        if (_windows[changed_window_ID]) { _windows[changed_window_ID].changed_layout = changed_layout; }
+                        if (_windows[changed_window_ID]) { _windows[changed_window_ID].layout = changed_layout; }
                     }
                     revision ++;
                 } else if (event.WindowUrgencyChanged) {
