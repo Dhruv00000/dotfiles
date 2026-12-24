@@ -1,37 +1,58 @@
 {
+
     "window.titleBarStyle": "native",
-    "explorer.confirmDelete": false,
-    "editor.fontFamily": "JetBrainsMono Nerd Font",
-    "editor.fontSize": 18,
+    "window.commandCenter": false,
+
     "workbench.sideBar.location": "right",
-    "editor.mouseWheelZoom": true,
-    "workbench.sideBar.experimental.fontSize": 16,
-    "workbench.iconTheme": "catppuccin-mocha",
-    "ruff.lint.select": [
-        "F",
-        "B",
-        "I"
-    ],
-    "ruff.lint.ignore": [
-    "E",
-    "W"
-    ],
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "workbench.panel.showLabels": false,
+    "workbench.navigationControl.enabled": false,
+    "editor.minimap.enabled": false,
+
+
     "workbench.colorTheme": "Wallust",
+    "workbench.iconTheme": "catppuccin-mocha",
+    "workbench.sideBar.experimental.fontSize": 16,
+
+
     "files.autoSave": "afterDelay",
-    "editor.wordWrap": "on",
+    "explorer.confirmDelete": false,
     "workbench.editorAssociations": {
         "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
         "*.pdf": "default",
         "*.qrc": "qt-core.qrcEditor",
         "*.svg": "default"
     },
+
+    
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "editor.fontSize": 18,
     "editor.codeLensFontFamily": "JetBrainsMono Nerd Font",
-    "editor.inlayHints.fontFamily": "JetBrainsMono Nerd Font",
-    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+    "editor.inlayHints.fontFamily": "JetBrainsMono Nerd Font",    
     "notebook.markup.fontFamily": "JetBrainsMono Nerd Font",
     "notebook.output.fontFamily": "JetBrainsMono Nerd Font",
     "errorLens.fontFamily": "JetBrainsMono Nerd Font",
+    
+    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
     "terminal.integrated.fontLigatures.enabled": true,
+    "terminal.integrated.initialHint": false,
+
+
+    "python.createEnvironment.trigger": "off",
+
+    "ruff.lint.select": [
+        "F",
+        "B",
+        "I"
+    ],
+    "ruff.lint.ignore": [
+        "E",
+        "W"
+    ],
+
+
+    
     "qt-core.additionalQtPaths": [
         {
             "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
@@ -39,14 +60,75 @@
         }
     ],
     "qt-core.showWelcomePageOnActivation": false,
-    "python.createEnvironment.trigger": "off",
+
+
+    "vscodeFX.animationSpeed": "fast",
+    "vscodeFX.smoothMode.enabled": true,
+    "vscodeFX.smoothPanels.enabled": true,
+    "vscodeFX.comboCounter.enabled": true,
+    
+    "vscodeFX.glow.enabled": false,
+    "vscodeFX.glow.syntaxTokens": false,
+    "vscodeFX.glow.activeLine": true,
+    "vscodeFX.glow.intensity": "subtle",
+    "vscodeFX.diffGlow.enabled": false,
+    "vscodeFX.bracketGlow.enabled": true,
+    
+    "vscodeFX.focusDimming.enabled": true,
+    "vscodeFX.focusDimming.amount": 40,
+    
+    "editor.cursorSmoothCaretAnimation": "off",
+    "vscodeFX.cursor.trail": true,
+    "vscodeFX.cursorRipple.enabled": true,
+    "vscodeFX.ripples.enabled": false,
+    "vscodeFX.particles.enabled": false,
+
+    "vscodeFX.uiPolish.enabled": true,
+    "vscodeFX.uiPolish.tabLinePosition": "none",
+    "vscodeFX.uiPolish.tabShimmer": false,
+    "vscodeFX.uiPolish.tabLift": true,
+    "vscodeFX.uiPolish.inputGlow": true,
+    "vscodeFX.uiPolish.paneBorder": "focus",
+
+    "vscodeFX.tabs.enabled": true,
+    "vscodeFX.tabs.style": "fade",
+
+    "vscodeFX.editorTransitions.enabled": true,
+    "vscodeFX.editorTransitions.openStyle": "zoom",
+    "vscodeFX.editorTransitions.accentSweep": false,
+
+    "vscodeFX.scrolling.enabled": true,
+    "vscodeFX.scrolling.style": "slide",
+    "vscodeFX.listScrolling.enabled": true,
+    "vscodeFX.listScrolling.style": "scale",
+    "vscodeFX.listScrolling.includeExplorer": true,
+
+    "vscodeFX.editorLineMotion.stickyScroll": true,
+    "vscodeFX.editorLineMotion.pasteReveal": true,
+
+    "vscodeFX.activeListItem.enabled": true,
+    "vscodeFX.activeListItem.style": "scale",
+    "vscodeFX.explorer.enabled": true,
+    "vscodeFX.sidebarMotion.enabled": true,
+    "vscodeFX.workspaceMotion.enabled": true,
+
+    "vscodeFX.commandPalette.enabled": true,
+    "vscodeFX.commandPalette.style": "slideDown",
+    "vscodeFX.popups.enabled": true,
+    "vscodeFX.notifications.enabled": true,
+
+    "vscodeFX.terminal.enabled": true,
+    "vscodeFX.terminal.motion": true,
+    "vscodeFX.terminal.panelGlow": true,
+    "vscodeFX.terminal.textGlow": false,
+    "vscodeFX.terminal.focusDimming": true,
+    "vscodeFX.terminal.cursorTrail": true,
+
+
+    // Miscellaneous
     "git.enableStatusBarSync": false,
-    "workbench.layoutControl.enabled": false,
-    "workbench.browser.showInTitleBar": false,
-    "workbench.panel.showLabels": false,
-    "terminal.integrated.initialHint": false,
-    "editor.minimap.enabled": false,
-    "workbench.navigationControl.enabled": false,
-    "window.commandCenter": false,
-    "animations.Enabled": true
+
+    "editor.wordWrap": "on",
+
+    "editor.mouseWheelZoom": true,
 }

@@ -58,6 +58,7 @@ zen-workspace,
     --tooltip-border-radius: 0px !important;
 }
 
+
 #zen-browser-background,
 #zen-browser-background::before,
 #zen-browser-background::after,
@@ -205,7 +206,7 @@ toolbarbutton:hover .toolbarbutton-text,
     fill: var(--wallust-foreground) !important;
 }
 
-tab-group,
+.tab-group,
 .tab-group-label,
 .tab-group-label-container label,
 .zen-workspace-button[active="true"] .zen-workspace-icon {
@@ -449,4 +450,75 @@ menu:hover {
 .urlbarView-results {
     scrollbar-width: thin !important;
     scrollbar-color: var(--wallust-color8) var(--wallust-background) !important;
+}
+
+
+#ctrlTab-panel {
+    --panel-background: var(--wallust-background) !important;
+    --panel-background-color: var(--wallust-background) !important;
+    --panel-color: var(--wallust-foreground) !important;
+    --panel-text-color: var(--wallust-foreground) !important;
+    --panel-border-color: transparent !important;
+    --panel-border-radius: 0px !important;
+    --panel-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--wallust-foreground) !important;
+}
+
+#ctrlTab-panel::part(content) {
+    background-color: var(--wallust-background) !important;
+    color: var(--wallust-foreground) !important;
+    border: 2px solid var(--wallust-color8) !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+}
+
+.ctrlTab-preview {
+    border-radius: 0px !important;
+    outline: none !important;
+}
+
+.ctrlTab-preview > .ctrlTab-preview-inner {
+    background-color: transparent !important;
+    border: 2px solid transparent !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    padding: 8px !important;
+    transition: background-color 120ms ease, border-color 120ms ease !important;
+}
+
+.ctrlTab-preview:hover:not(:focus) > .ctrlTab-preview-inner {
+    background-color: var(--wallust-color0) !important;
+    border-color: var(--wallust-color8) !important;
+}
+
+.ctrlTab-preview:focus > .ctrlTab-preview-inner {
+    background-color: var(--wallust-color0) !important;
+    border: 2px solid var(--wallust-cursor) !important;
+    box-shadow: none !important;
+}
+
+.ctrlTab-canvas {
+    background-color: var(--wallust-color0) !important;
+    border: 1px solid var(--wallust-color8) !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.ctrlTab-preview:focus .ctrlTab-canvas {
+    border-color: var(--wallust-cursor) !important;
+}
+
+.ctrlTab-favicon[src] {
+    background-color: var(--wallust-background) !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+}
+
+.ctrlTab-label {
+    color: var(--wallust-foreground) !important;
+    text-shadow: none !important;
 }

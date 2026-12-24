@@ -21,6 +21,8 @@ user_pref("widget.non-native-theme.gtk.scrollbar.thumb-size", "1");
 user_pref("widget.non-native-theme.scrollbar.size.override", 6);
 user_pref("widget.gtk.overlay-scrollbars.enabled", false);
 
+user_pref("browser.tabs.inTitlebar", 0); // No CSDs
+
 
 //Replacing MMB paste with MMB scroll.
 user_pref("general.autoScroll", true);
