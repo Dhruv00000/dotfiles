@@ -1,0 +1,19 @@
+.tabbrowser-tab[pending="true"],
+.tabbrowser-tab[pending="true"] .tab-content,
+.tabbrowser-tab[pending="true"] .tab-icon-stack,
+.tabbrowser-tab[pending="true"] .tab-icon-image {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.tabbrowser-tab[pending="true"] .tab-label-container,
+.tabbrowser-tab[pending="true"] .tab-close-button,
+.tabbrowser-tab[pending="true"] .tab-audio-button {
+    opacity: 0.4 !important;
+    filter: grayscale(1) !important;
+}
+
+.tabbrowser-tab[pending="true"]:hover .tab-label-container,
+.tabbrowser-tab[pending="true"]:hover .tab-close-button {
+    opacity: 0.8 !important;
+}

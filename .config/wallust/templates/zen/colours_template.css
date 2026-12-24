@@ -1,10 +1,10 @@
 :root {
-    --w-bg: {{background}};
-    --w-fg: {{foreground}};
-    --w-cursor: {{cursor}};
-    --w-color0: {{color0}};
-    --w-color4: {{color4}};
-    --w-color6: {{color6}};
-    --w-color7: {{color7}};
-    --w-color8: {{color8}};
+    --wallust-background: {{background}};
+    --wallust-foreground: {{foreground}};
+    --wallust-cursor: {{cursor}};
+    --wallust-color0: {{color0}};
+    --wallust-color4: {{color4}};
+    --wallust-color6: {{color6}};
+    --wallust-color7: {{color7}};
+    --wallust-color8: {{color8}};
 }

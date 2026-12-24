@@ -1,0 +1,59 @@
+@import url("colours.css");
+
+
+:root {
+    --zen-primary-color: var(--wallust-color4) !important;
+    --zen-colors-primary: var(--wallust-color4) !important;
+    --zen-colors-secondary: var(--wallust-color6) !important;
+    --zen-colors-tertiary: var(--wallust-color0) !important;
+    --zen-colors-border: var(--wallust-color8) !important;
+    --zen-colors-hover-bg: var(--wallust-color8) !important;
+    --zen-colors-input-bg: var(--wallust-color0) !important;
+    --zen-colors-primary-foreground: var(--wallust-background) !important;
+    --zen-main-browser-background: var(--wallust-background) !important;
+    --zen-main-browser-background-toolbar: var(--wallust-background) !important;
+    --zen-navigator-toolbox-background: var(--wallust-background) !important;
+    --zen-themed-toolbar-bg: var(--wallust-background) !important;
+    --zen-themed-toolbar-bg-transparent: var(--wallust-background) !important;
+    --zen-toolbar-element-bg: var(--wallust-color0) !important;
+    --zen-toolbar-element-bg-hover: var(--wallust-color8) !important;
+    --zen-urlbar-background: var(--wallust-color0) !important;
+    --zen-sidebar-themed-icon-fill: var(--wallust-foreground) !important;
+    --zen-dialog-background: var(--wallust-color0) !important;
+
+    --lwt-accent-color: var(--wallust-background) !important;
+    --lwt-text-color: var(--wallust-foreground) !important;
+    --toolbox-textcolor: var(--wallust-foreground) !important;
+    --toolbox-textcolor-inactive: var(--wallust-color7) !important;
+    --toolbar-bgcolor: var(--wallust-background) !important;
+    --toolbar-color: var(--wallust-foreground) !important;
+    --toolbar-field-background-color: var(--wallust-color0) !important;
+    --toolbar-field-color: var(--wallust-foreground) !important;
+    --toolbar-field-border-color: var(--wallust-color8) !important;
+    --toolbar-field-focus-background-color: var(--wallust-color0) !important;
+    --toolbar-field-focus-color: var(--wallust-foreground) !important;
+    --arrowpanel-background: var(--wallust-color0) !important;
+    --arrowpanel-color: var(--wallust-foreground) !important;
+    --arrowpanel-border-color: var(--wallust-color8) !important;
+    --panel-background: var(--wallust-color0) !important;
+    --panel-color: var(--wallust-foreground) !important;
+    --panel-border-color: var(--wallust-color8) !important;
+}
+
+
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
+    html,
+    body {
+        background-color: var(--wallust-background) !important;
+    }
+}
+
+
+* {
+    scrollbar-width: thin;
+}
+
+*::selection {
+    background-color: var(--wallust-color4) !important;
+    color: var(--wallust-background) !important;
+}

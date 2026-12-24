@@ -1,0 +1,56 @@
+:root {
+    --custom-audio-btn-size: 25px;
+    --custom-audio-icon-size: 18px;
+}
+
+#navigator-toolbox[zen-sidebar-expanded] .tabbrowser-tab:not([zen-essential]) .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]) {
+    display: none !important;
+}
+
+.tab-audio-button:is([soundplaying], [muted], [activemedia-blocked]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--custom-audio-btn-size) !important;
+    height: var(--custom-audio-btn-size) !important;
+    min-width: var(--custom-audio-btn-size) !important;
+    min-height: var(--custom-audio-btn-size) !important;
+    padding: 0 !important;
+    border-radius: 0px !important;
+    --button-size-icon-small: var(--custom-audio-btn-size) !important;
+    --button-min-height-small: var(--custom-audio-btn-size) !important;
+    --button-border-radius: 0px !important;
+    --icon-size: var(--custom-audio-icon-size) !important;
+    color: var(--wallust-foreground) !important;
+    fill: var(--wallust-foreground) !important;
+}
+
+.tab-audio-button:is([soundplaying], [muted], [activemedia-blocked])::part(button) {
+    width: var(--custom-audio-btn-size) !important;
+    height: var(--custom-audio-btn-size) !important;
+    min-width: var(--custom-audio-btn-size) !important;
+    min-height: var(--custom-audio-btn-size) !important;
+    padding: 0 !important;
+    border-radius: 0px !important;
+    background-size: var(--custom-audio-icon-size) !important;
+    color: inherit !important;
+    fill: inherit !important;
+}
+
+.tabbrowser-tab:hover .tab-audio-button {
+    color: var(--wallust-background) !important;
+    fill: var(--wallust-background) !important;
+}
+
+.tabbrowser-tab[selected] .tab-audio-button,
+.tabbrowser-tab[visuallyselected] .tab-audio-button {
+    color: var(--wallust-foreground) !important;
+    fill: var(--wallust-foreground) !important;
+}
+
+.tab-audio-button:hover,
+.tab-audio-button:hover::part(button) {
+    background-color: var(--wallust-color4) !important;
+    color: var(--wallust-background) !important;
+    fill: var(--wallust-background) !important;
+}

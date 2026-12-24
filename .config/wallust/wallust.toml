@@ -21,8 +21,7 @@ vscodium2 = { template = 'vscodium/vscodium-1_template', target = '~/.cache/wall
 swaylock_tint = { template = 'swaylock/swaylock-overlay_template.svg', target = '~/.config/swaylock/lock-overlay.svg' }
 swaylock_script = { template = 'swaylock/screen-locker_template.sh', target = '~/scripts/screen_locker.sh' }
 
-zen_content = { template = "zen/usercontent_template.css", target = "~/.config/zen/zazj0q2n.test/chrome/userContent.css" }
-zen_chrome = { template = "zen/userchrome_template.css", target = "~/.config/zen/zazj0q2n.test/chrome/userChrome.css" }
+zen_colours = { template = "zen/colours_template.css", target = "~/.config/zen/zazj0q2n.test/chrome/colours.css" }
 zen_darkreader = { template = "zen/darkreader_template.json", target = "~/.cache/wallust/darkreader_colours.json" }
 
 gtk3 = { template = "gtk/gtk3_template.css", target = "~/.config/gtk-3.0/gtk.css" }
