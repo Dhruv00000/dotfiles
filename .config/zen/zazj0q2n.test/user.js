@@ -11,6 +11,8 @@ user_pref("browser.toolbars.bookmarks.visibility", "always");
 
 user_pref("services.sync.prefs.sync.browser.uiCustomization.state", true);
 
+user_pref("zen.view.show-clear-tabs-button", false);
+
 
 //Replacing MMB paste with MMB scroll.
 user_pref("general.autoScroll", true);

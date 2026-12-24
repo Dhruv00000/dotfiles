@@ -53,12 +53,37 @@ Smyck
 Omni
 iTerm2_Solarized_Dark
 Oslo
+Penumbra_Dark_Contrast_Plus
 Penumbra_Dark_Contrast_Plus_Plus
 Melange_Dark
 Praha
 Yesterday_Night
 Brewer
 Dogxi_Misty
+Terminal_Green_1999
+Breeze
+Snazzy_Soft
+Token_Dark
+Tokyo_City_Terminal_Dark
+Molokai
+Twilight
+Tube
+Nightfly
+Phanes
+Harper
+Bliss
+Miami
+Yorumi_Abyss
+Atelier_Seaside_Dark
+Embarcadero
+Dalton_Dark
+Retro
+Stranger_Theme_Tigers
+Atelier_Dune
+Nanosecond
+Black_Metal__Mayhem_
+Vag
+Glacier
 
 # Low readibility
 Maia
@@ -69,3 +94,5 @@ Matrix
 Noctis_Viola
 Seoul256
 Kayla_Cinnamon_On_Msbuild
+Mono_Yellow
+Relaxed

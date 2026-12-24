@@ -47,5 +47,6 @@
     "terminal.integrated.initialHint": false,
     "editor.minimap.enabled": false,
     "workbench.navigationControl.enabled": false,
-    "window.commandCenter": false
+    "window.commandCenter": false,
+    "animations.Enabled": true
 }

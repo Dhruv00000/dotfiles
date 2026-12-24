@@ -4,7 +4,6 @@ palette = "dark"
 
 
 [templates]
-kitty = { template = "kitty_template.conf", target = "~/.config/kitty/colours.conf" }
 rofi = { template = "rofi_template.rasi", target = "~/.config/rofi/colours.rasi" }
 quickshell = { template = "quickshell_template.qml", target = "~/.config/quickshell/Colours.qml" }
 btop = { template = "btop_template.theme", target = "~/.config/btop/themes/wallust.theme" }
@@ -12,6 +11,9 @@ wlogout = { template = "wlogout_template.css", target = "~/.config/wlogout/colou
 swaync = { template = "swaync_template.css", target = "~/.config/swaync/colours.css" }
 niri = { template = "niri_template.kdl", target = "~/.config/niri/colours.kdl" }
 fastfetch = { template = "fastfetch_template.jsonc", target = "~/.config/fastfetch/config.jsonc" }
+
+kitty_terminal = { template = "kitty/terminal_colours_template.conf", target = "~/.config/kitty/colours.conf" }
+kitty_shader = { template = "kitty/trail_shader_template.pipeline", target = "~/.config/kitty/shaders/wallust_blaze.pipeline" }
 
 vscodium = { template = 'vscodium/vscodium-2_template.json', target = '~/.cache/wallust/colors.json' }
 vscodium2 = { template = 'vscodium/vscodium-1_template', target = '~/.cache/wallust/colors' }

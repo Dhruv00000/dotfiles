@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 
-FILE="$HOME/Pictures/Screenshots/$(date +'%d_%m_%Y__%H_%M_%S').png"
+FILE="$HOME/Screenshots/$(date +'%d_%m_%Y__%H_%M_%S').png"
 
 REGION=$(slurp -b "#94949477" -c "#ffffff" -w 2)
 if [ -z "$REGION" ]; then

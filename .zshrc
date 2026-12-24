@@ -1,4 +1,4 @@
-stty -ixon
+setopt NO_FLOW_CONTROL
 
 
 export VIRTUAL_ENV_DISABLE_PROMPT=1 # Stops the python venv activation script from overriding the custom starship prompt.
@@ -16,7 +16,6 @@ export PATH="$PATH:/home/dhruv/.local/bin"
 
 
 # FZF
-source <(fzf --zsh)
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
 export PATH="$PATH:/usr/share/fzf/"
@@ -71,9 +70,9 @@ precmd() {
 
 
 # Plugins
+zstyle ':antidote:*' zcompile 'yes'
 source /usr/share/zsh-antidote/antidote.zsh
 antidote load
-source ~/.zsh_plugins.zsh
 
 export warhol_ignore_ls=1
 export warhol_ignore_diff=1
@@ -226,6 +225,11 @@ bindkey '^[[1;2' backward-kill-line # Alt + Backspace
 
 bindkey '^z' undo
 bindkey '^y' redo
+
+
+if [[ ! -f ~/.zshrc.zwc || ~/.zshrc -nt ~/.zshrc.zwc ]]; then
+    zcompile ~/.zshrc
+fi
 
 
 fastfetch

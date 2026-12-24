@@ -7,6 +7,6 @@ set -o pipefail
     command rm -rf "$HOME/.local/share/Trash/files/$(basename "$infofile" .trashinfo)"
 done >> "$HOME/startup_log.txt" 2>&1) || "$HOME/scripts/startup_log_notifications.sh" "clean trash"
 
-if [ -d "$HOME/Pictures/Screenshots" ]; then
-    (find "$HOME/Pictures/Screenshots/" -type f -mtime +10 -print0 | xargs --null --no-run-if-empty rm >> "$HOME/startup_log.txt" 2>&1) || "$HOME/scripts/startup_log_notifications.sh" "clean screenshots"
+if [ -d "$HOME/Screenshots" ]; then
+    (find "$HOME/Screenshots/" -type f -mtime +10 -print0 | xargs --null --no-run-if-empty rm >> "$HOME/startup_log.txt" 2>&1) || "$HOME/scripts/startup_log_notifications.sh" "clean screenshots"
 fi

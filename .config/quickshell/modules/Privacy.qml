@@ -10,7 +10,7 @@ RowLayout {
     spacing: 12
 
     CustomComponents.NerdIcon {
-        text: PrivacyService.micStatus === "in-use" ? "󰍬" : "󰍭"
+        text: PrivacyService.micStatus === "disabled" ? "󰍭" : "󰍬"
 
         color: {
             if (PrivacyService.micStatus === "disabled") return Colours.danger;

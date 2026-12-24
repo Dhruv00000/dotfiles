@@ -1,0 +1,10 @@
+:root {
+    --w-bg: {{background}};
+    --w-fg: {{foreground}};
+    --w-cursor: {{cursor}};
+    --w-color0: {{color0}};
+    --w-color4: {{color4}};
+    --w-color6: {{color6}};
+    --w-color7: {{color7}};
+    --w-color8: {{color8}};
+}

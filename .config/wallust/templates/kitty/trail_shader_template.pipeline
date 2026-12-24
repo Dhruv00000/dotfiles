@@ -1,0 +1,7 @@
+startgroup
+    animation_start cursor-trail-move
+    animation_stop cursor-trail-stop
+    var float4 TRAIL_COLOR float4(pow(float3({{cursor | rgb}}) / 255.0, 2.2), 1.0)
+    var float4 TRAIL_COLOR_ACCENT float4(pow(float3({{cursor | rgb}}) / 255.0, 2.2) * 0.7, 1.0)
+    shaders cursor-trail-blaze
+endgroup
