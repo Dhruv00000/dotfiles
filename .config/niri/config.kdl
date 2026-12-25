@@ -109,6 +109,13 @@ binds {
 
     Mod+K repeat=false { close-window; }
 
+    Mod+N { spawn-sh "swaync-client --toggle-panel --skip-wait"; }
+
+    Mod+Backspace repeat=false { spawn-sh "swaync-client --close-latest"; }
+
+    Mod+Escape repeat=false { spawn "~/scripts/screen_locker.sh"; }
+    Mod+Shift+Escape { spawn-sh "pkill --exact wlogout || wlogout --show-binds"; }
+
     Alt+Space { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/launcher.rasi || pkill rofi"; }
 
     // If a keybind is pressed without shift, navigate to an already-running instance of the corresponding program. Otherwise, open a new instance. If shift is also pressed, then create a new instance of that program regardless of whether it is already running or not.
@@ -120,8 +127,6 @@ binds {
     Mod+Shift+F repeat=false { spawn "thunar"; }
     Mod+T repeat=false { spawn-sh "~/scripts/app_opener.sh kitty kitty"; }
     Mod+Shift+T repeat=false { spawn "kitty"; }
-
-    Mod+N { spawn-sh "swaync-client --toggle-panel --skip-wait"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
@@ -139,10 +144,6 @@ binds {
     Mod+Alt+C repeat=false { spawn "~/scripts/colour_scheme_picker.sh"; }
 
     Mod+Ctrl+Shift+Alt+Delete allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-
-    Mod+Shift+E { spawn-sh "pkill --exact wlogout || wlogout --show-binds"; }
-    Mod+Escape repeat=false { spawn "~/scripts/screen_locker.sh"; }
-    Mod+Backspace repeat=false { spawn-sh "swaync-client --close-latest"; }
 
 }
 
