@@ -1,10 +1,8 @@
 albarham.cp-swiss-knife
-brandonkirbyson.vscode-animations
 catppuccin.catppuccin-vsc-icons
 charliermarsh.ruff
 christian-kohler.path-intellisense
 dlasagno.rasi
-drcika.apc-extension
 frankie.vscode-gutter-preview-frankie
 kamikillerto.vscode-colorize
 ms-python.debugpy
@@ -18,4 +16,5 @@ theqtcompany.qt-core
 theqtcompany.qt-qml
 usernamehw.errorlens
 v1hz.kdl-v1
+vscodefx.vscode-fx
 yukina.nordavind

@@ -134,8 +134,9 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true cooldown-ms=500 { spawn "brightnessctl" "--class=backlight" "set" "+3%"; }
     XF86MonBrightnessDown allow-when-locked=true cooldown-ms=500 { spawn "brightnessctl" "--class=backlight" "set" "3%-"; }
 
-    Ctrl+Shift+L repeat=false { spawn "~/scripts/wifi_autologin.sh"; }
-    Mod+Shift+S repeat=false { spawn "~/scripts/screenshot_capturer.sh"; }
+    Mod+Alt+L repeat=false { spawn "~/scripts/wifi_autologin.sh"; }
+    Mod+Alt+S repeat=false { spawn "~/scripts/screenshot_capturer.sh"; }
+    Mod+Alt+C repeat=false { spawn "~/scripts/colour_scheme_picker.sh"; }
 
     Mod+Ctrl+Shift+Alt+Delete allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 

@@ -1,16 +1,42 @@
 #!/usr/bin/env bash
 
+log() { # Print log messages when the script is called from a TTY, and send the log as a notification elsewhere.
+    if [[ -t 1 ]]; then
+        if [[ "$1" == "error" ]]; then
+            printf '\033[31m\n%s\033[0m\n' "$3" >&2
+        else
+            printf '\n%s\n' "$3"
+        fi
+    else
+        if [[ "$1" == "error" ]]; then
+            notify-send "$2" "$3" --icon "dialog-error"
+        else
+            notify-send "$2" "$3" --icon "dialog-positive"
+    fi
+}
+
+
 ZEN_SYNC_DATABASE="$HOME/.config/zen/zazj0q2n.test/storage-sync-v2.sqlite"
 COLOURS="$HOME/.cache/wallust/darkreader_colours.json"
 
 if [[ -f "$ZEN_SYNC_DATABASE" ]] && ! pgrep --exact "zen-bin" >/dev/null 2>&1; then # Modifying zen's database while it is running can cause problems.
 
-    THEME=$(shuf --echo "$HOME/themes"/*.json --head-count=1)
-    printf "\nApplied %s\n" "$THEME" >> "$HOME/system_log.txt"
+    if [[ -n "$1" ]]; then
+        if [[ -f "$1" ]]; then
+            THEME="$1"
+        else
+            log error "Failed to change colour scheme" "Theme not found: $1."
+            exit 1
+        fi
 
-    if [[ ! -f "$THEME" ]]; then
-        exit 1
+    else
+        shopt -s nullglob
+        THEMES=("$HOME/themes"/*.json "$HOME/custom_themes"/*.json)
+        THEME=$(shuf --echo "${THEMES[@]}" --head-count=1)
     fi
+
+    printf "\nApplied %s\n" "$THEME" >> "$HOME/system_log.txt"
+    log info "Colour scheme changed" "Applied $THEME."
 
     wallust cs "$THEME" --skip-sequences
 
@@ -37,5 +63,5 @@ if [[ -f "$ZEN_SYNC_DATABASE" ]] && ! pgrep --exact "zen-bin" >/dev/null 2>&1; t
     swaync-client --reload-css
 
 else
-    printf '\033[31m\nClose zen before changing the colour scheme.\033[0m\n'
+    log error "Failed to change colour scheme" "Close zen before changing the colour scheme."
 fi

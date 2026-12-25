@@ -1,0 +1,25 @@
+{
+  "special": {
+    "background": "#161B1D",
+    "foreground": "#A6C6D6",
+    "cursor": "#2D8F6F"
+  },
+  "colors": {
+    "color0": "#161B1D",
+    "color1": "#D22D72",
+    "color2": "#568C3B",
+    "color3": "#8A8A0F",
+    "color4": "#257FAD",
+    "color5": "#6B6BB8",
+    "color6": "#2D8F6F",
+    "color7": "#7EA2B4",
+    "color8": "#5A7B8C",
+    "color9": "#935C25",
+    "color10": "#1F292E",
+    "color11": "#516D7B",
+    "color12": "#7195A8",
+    "color13": "#C1E4F6",
+    "color14": "#B72DD2",
+    "color15": "#EBF8FF"
+  }
+}
