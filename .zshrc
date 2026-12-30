@@ -144,7 +144,7 @@ alias rm='modded_rm'
 alias rm_default='command rm'
 
 modded_mkdir() {
-    mkdir "$1" && cd "$1"
+    command mkdir "$1" && cd $(dirname "$1")
 }
 alias "mkdir"="modded_mkdir"
 

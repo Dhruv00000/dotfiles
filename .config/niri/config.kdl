@@ -111,6 +111,8 @@ binds {
 
     Mod+N { spawn-sh "swaync-client --toggle-panel --skip-wait"; }
 
+    Mod+L { spawn-sh "xdg-open ~/system_log.txt"; }
+
     Mod+Backspace repeat=false { spawn-sh "swaync-client --close-latest"; }
 
     Mod+Escape repeat=false { spawn "~/scripts/screen_locker.sh"; }

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-log() { # Print log messages when the script is called from a TTY, and send the log as a notification elsewhere.
+# Print log messages when the script is called from a TTY, and send the log as a notification elsewhere.
+log() {
     if [[ -t 1 ]]; then
         if [[ "$1" == "error" ]]; then
             printf '\033[31m\n%s\033[0m\n' "$3" >&2
@@ -12,6 +13,7 @@ log() { # Print log messages when the script is called from a TTY, and send the 
             notify-send "$2" "$3" --icon "dialog-error"
         else
             notify-send "$2" "$3" --icon "dialog-positive"
+        fi
     fi
 }
 

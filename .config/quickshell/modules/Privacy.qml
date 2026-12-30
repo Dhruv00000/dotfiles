@@ -29,7 +29,7 @@ RowLayout {
     }
 
     CustomComponents.NerdIcon {
-        text: PrivacyService.cameraStatus === "in-use" ? "󰵝" : "󱦿"
+        text: PrivacyService.cameraStatus === "disabled" ? "󱦿" : "󰵝"
 
         color: {
             if (PrivacyService.cameraStatus === "disabled") return Colours.danger;

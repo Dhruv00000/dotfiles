@@ -4,6 +4,7 @@ Seoul256
 Kayla_Cinnamon_On_Msbuild
 Mono_Yellow
 Relaxed
+High_Contrast
 
 # Modified copy in ~/custom_themes
 Atelier_Lakeside_Dark

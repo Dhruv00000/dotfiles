@@ -65,7 +65,7 @@
     "vscodeFX.animationSpeed": "fast",
     "vscodeFX.smoothMode.enabled": true,
     "vscodeFX.smoothPanels.enabled": true,
-    "vscodeFX.comboCounter.enabled": true,
+    "vscodeFX.gradientText.glow": false,
     
     "vscodeFX.glow.enabled": false,
     "vscodeFX.glow.syntaxTokens": false,
@@ -73,8 +73,6 @@
     "vscodeFX.glow.intensity": "subtle",
     "vscodeFX.diffGlow.enabled": false,
     "vscodeFX.bracketGlow.enabled": true,
-    
-    "vscodeFX.focusDimming.enabled": true,
     "vscodeFX.focusDimming.amount": 40,
     
     "editor.cursorSmoothCaretAnimation": "off",
@@ -121,7 +119,6 @@
     "vscodeFX.terminal.motion": true,
     "vscodeFX.terminal.panelGlow": true,
     "vscodeFX.terminal.textGlow": false,
-    "vscodeFX.terminal.focusDimming": true,
     "vscodeFX.terminal.cursorTrail": true,
 
 
@@ -131,4 +128,5 @@
     "editor.wordWrap": "on",
 
     "editor.mouseWheelZoom": true,
+
 }
