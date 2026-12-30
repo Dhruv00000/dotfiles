@@ -1,3 +1,4 @@
+
 {
 
     "window.titleBarStyle": "native",
@@ -60,6 +61,15 @@
         }
     ],
     "qt-core.showWelcomePageOnActivation": false,
+
+
+    "workbench.experimental.modernUI": false,
+    "editor.roundedSelection": false,
+
+    "custom-ui-style.stylesheet": {
+        "*": "border-radius: 0px !important;",
+        ".monaco-custom-toggle, .codicon": "border-radius: 0px !important;",
+    },
 
 
     "vscodeFX.animationSpeed": "fast",
@@ -128,5 +138,7 @@
     "editor.wordWrap": "on",
 
     "editor.mouseWheelZoom": true,
+    
+    "colorize.decoration_type": "square-dot",
 
 }
